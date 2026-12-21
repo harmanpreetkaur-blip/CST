@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Store Billing System</title>
+</head>
+<body>
+    <h1>Shopping Store Billing System</h1>
+    <script>
+        let customerName = prompt("Enter customer name:");
+        let purchaseAmount = Number(prompt("Enter purchase amount:"));
+        let isPremiumMember = confirm("Are you a premium member?");
+        let discountAmount = 0;
+        let finalPayableAmount = 0;
+        let num = 2000;
+        let str = "Shopping Store";
+        let bool = true;
+        let emptyValue = null;
+        let undefinedValue;
+        let customer = {
+            name: customerName,
+            premium: isPremiumMember
+        };
+        let items = ["Clothes","Shoes","Bags"];
+        let isPurchaseEligible = purchaseAmount>= 2000;
+        let isEligible = isPremiumMember && isPurchaseEligible;
+        let discountRate = purchaseAmount >= 2000 ? (isPremiumMember ? 0.20 : 0.10):0;
+        discountAmount = purchaseAmount * discountRate;
+        finalPayableAmount = purchaseAmount - discountAmount;
+        finalPayableAmount += 0;
+        alert(
+            "SHOPPING STORE BILL\n\n" +
+            "Customer Name:"+ customerName + "\n" +
+            "Purchase Amount:" + purchaseAmount + "\n" +
+            "Membership Status:" + (isPremiumMember ? "Premium" : "Regular") + "\n"+
+            "Discount Received:" + discountAmount + "\n" +
+            "Final Payable Amount:" + finalPayableAmount
+        );
+             
+    </script>
+</body>
+</html>
