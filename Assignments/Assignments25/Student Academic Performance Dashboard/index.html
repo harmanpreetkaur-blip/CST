@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="dashboard">
+        <h1>Student Academic Performance Dashboard</h1>
+        <form id="studentForm">
+            <div class="section">
+                <h2>Student Details</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Student Name :</label>
+                        <input type="text" id="studentName" placeholder="Enter student name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID:</label>
+                        <input type="number" id="studentID" placeholder="Enter student ID" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Course:</label>
+                        <select id="course" required>
+                            <option value="">Select Course</option>
+                            <option value="BCA AIML"> BCA AIML</option>
+                            <option value="BCA "> BCA </option>
+                            <option value="BBA"> BBA</option>
+                        </select>
+                    </div>
+                </div>
+                <label>Gender:</label>
+                <div class="option">
+                    <input  type="radio" name="gender" value="Male" required>
+                    <label>Male</label>
+                    <input type="radio" name="gender" value="Female">
+                    <label> Female</label>
+                    <input type="radio" name="gender" value="Other">
+                    <label>Other</label>
+                </div>
+            </div>
+            <div class="section">
+                <h2> Select Subjects</h2>
+                <div class="option">
+                    <input type="checkbox" id="subject1" checked>
+                    <label>Python</label>
+                    <input type="checkbox" id="subject2" checked>
+                    <label>Mathematics</label>
+                    <input type="checkbox" id="subject3" checked>
+                    <label>Computer Science</label>
+                </div>
+            </div>
+            <div class="section">
+                <h2>Enter Subject Marks</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label> Python Marks:</label>
+                        <input type="number" id="marks1" placeholder="Enter Python marks" min="0" max="100" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label>Mathematics Marks:</label>
+                        <input type="number" id="marks2" placeholder="Enter Mathematics marks" 
+                               min="0" max="100" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label>Computer Science Marks:</label>
+                        <input type="number" id="marks3" placeholder="Enter Computer Science marks"
+                               min="0" max="100" step="any">
+                    </div>
+                </div>
+            </div>
+            <button type="submit">Calculate Result</button>
+        </form>
+        <div id="result"></div>
+    </div>
+    <script>
+        alert("Welcome to Student Academic Performance Dashboard!");
+        let confirmation = confirm("Do you want to enter student details?");
+        if(confirmation){
+            let name=prompt("Enter your name:");
+            if (name !== null && name.trim()!==""){
+                document.getElementById("studentName").value = name;
+            }
+        }
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let studentName = document.getElementById("studentName").value.trim();
+            let studentID = document.getElementById("studentID").value;
+            let course = document.getElementById("course").value;
+            let gender = document.querySelector('input[name="gender"]:checked').value;
+            let subjects=[
+                {
+                    name : "python",
+                    selected: document.getElementById("subject1").checked,
+                    marks:document.getElementById("marks1").value
+                },
+                {
+                    name : "Mathematics",
+                    selected: document.getElementById("subject2").checked,
+                    marks:document.getElementById("marks2").value
+                },{
+                    name : "Computer Science",
+                    selected: document.getElementById("subject3").checked,
+                    marks:document.getElementById("marks3").value
+                }
+            ];
+            let selectedSubjects = subjects.filter(subject => subject.selected);
+            if (selectedSubjects.length === 0) {
+                alert("Please select at least one subject.");
+                return;
+            }
+            let totalMarks = 0;
+            let allPassed = true;
+            for (let subject of selectedSubjects) {
+                if (subject.marks === "") {
+                    alert("Please enter marks for "+ subject.name);
+                    return;
+                }
+                let mark = Number(subject.marks);
+                if(mark < 0 || mark > 100) {
+                    alert("Marks must be between 0 and 100.");
+                    return;
+                }
+                totalMarks += mark;
+                if(mark < 40) {
+                    allPassed = false;
+                }
+            }
+            let average = totalMarks / selectedSubjects.length;
+            let grade;
+            if(average >= 90) {
+                grade= "A+";
+            }
+            else if(average >= 80) {
+                grade = "A";
+            }
+            else if(average >= 70) {
+                grade = "B";
+            }
+            else if (average >=60) {
+                grade = "C";
+            }
+            else if (average >= 40) {
+                grade = "D";
+            }
+            else{
+                grade = "Fail";
+            }
+            let eligibility = allPassed ? "Eligible for Next Semester" : "Not Eligible for Next Semester";
+            document.getElementById("result").innerHTML =`
+            <h2>Student Result</h2>
+            <p><b>Student Name: </b> ${studentName}</p>
+            <p><b>Student ID:</b> ${studentID}</p>
+            <p><b>Course:</b> ${course}</p>
+            <p><b>Gender:</b> ${gender}</p>
+            <h3>Subject Marks </h3>
+            ${selectedSubjects.map(subject => `<p>${subject.name}: ${subject.marks}</p>`).join("")}
+            <p><b>Total Marks:</b>${totalMarks}</p>
+            <p><b>Average Marks:</b>${average.toFixed(2)}</p>
+            <p><b>Grade:</b> ${grade}</p>
+            <p><b>Status:</b>${eligibility}</p>`;
+        });
+    </script>
+</body>
+</html>

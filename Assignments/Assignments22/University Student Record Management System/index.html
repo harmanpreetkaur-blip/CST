@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Student Record Management System</title>
+</head>
+<body>
+    <h1>University Student Record Management System</h1>
+    <script>
+        let students = [
+            {
+                studentID: 1,
+                name : "Aman",
+                marks: 78,
+                attendance: 85
+            },
+            {
+                studentID: 2,
+                name: "Riya",
+                marks: 55,
+                attendance: 75
+            },
+            {
+                studentID: 3,
+                name: "Karan",
+                marks: 88,
+                attendance: 90
+            },
+            {
+                studentID: 4,
+                name: "Simran",
+                marks: 62,
+                attendance: 80
+            },
+            {
+                studentID: 5,
+                name: "Rahul",
+                marks: 45,
+                attendance: 65
+            }
+        ];
+        console.log("All Student Records:");
+        console.log(students);
+        let student = students.find(s => s.studentID === 3);
+        console.log("Student with ID 3:");
+        console.log(student);
+        let studentNames = students.map(s => s.name);
+        console.log("All Student Names:");
+        console.log(studentNames);
+        let passedStudents = students.filter( s=> s.marks >= 60);
+        console.log("Students who scored 60 or more:");
+        console.log(passedStudents);
+        console.log("Student Names and Marks:");
+        students.forEach(s => {
+            console.log("Name:", s.name,"Marks:", s.marks);
+        });
+        let totalMarks = students.reduce((total, s) => {
+            return total + s.marks;
+        },0);
+        console.log("Total Marks:", totalMarks);
+        let averageMarks = totalMarks / students.length;
+        console.log("Average Marks:", averageMarks);
+    </script>
+</body>
+</html>                   
